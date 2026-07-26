@@ -1,0 +1,2 @@
+-w /usr/bin/curl -p x -k soclab_download_tool
+-w /usr/bin/wget -p x -k soclab_download_tool

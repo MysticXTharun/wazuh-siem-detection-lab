@@ -1,0 +1,88 @@
+<group name="local,syscheck,fim,">
+
+  <rule id="100110" level="12">
+    <if_sid>550,553,554</if_sid>
+    <field name="file">^/home/tharun/wazuh-fim-lab/</field>
+    <description>Critical file activity detected inside the protected lab directory.</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+    <group>file_integrity,protected_directory_change,</group>
+  </rule>
+
+</group>
+
+<group name="local,account_management,">
+
+  <rule id="100120" level="11">
+    <if_sid>5902</if_sid>
+    <description>New local user account created on a monitored Linux endpoint.</description>
+    <mitre>
+      <id>T1136.001</id>
+    </mitre>
+    <group>account_creation,privilege_monitoring,</group>
+  </rule>
+
+  <rule id="100121" level="7">
+    <if_sid>5903</if_sid>
+    <description>Local user or group deleted from a monitored Linux endpoint.</description>
+    <group>account_deletion,privilege_monitoring,</group>
+  </rule>
+
+</group>
+
+<group name="local,authentication_failed,sshd,">
+
+  <rule id="100100" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>5710</if_matched_sid>
+    <same_srcip />
+    <description>SSH brute-force attack against a non-existent user from the same source IP.</description>
+    <mitre>
+      <id>T1110.001</id>
+    </mitre>
+    <group>authentication_failed,ssh_brute_force,</group>
+  </rule>
+
+</group>
+
+<group name="local,syscheck,persistence,">
+
+  <rule id="100130" level="12">
+    <if_sid>550,553,554</if_sid>
+    <field name="file">^/etc/cron\.d/</field>
+    <description>Cron persistence activity detected on a monitored Linux endpoint.</description>
+    <mitre>
+      <id>T1053.003</id>
+    </mitre>
+    <group>persistence,cron_job,file_integrity,</group>
+  </rule>
+
+</group>
+
+<group name="local,auditd,command_execution,">
+
+  <rule id="100140" level="10">
+    <if_sid>80700</if_sid>
+    <field name="audit.key">^soclab_download_tool$</field>
+    <description>Monitored file-transfer utility executed on a Linux endpoint.</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>auditd,command_execution,file_transfer_tool,</group>
+  </rule>
+
+</group>
+
+<group name="local,syscheck,persistence,">
+
+  <rule id="100150" level="12">
+    <if_sid>550,553,554</if_sid>
+    <field name="file">^/home/tharun/\.ssh/authorized_keys$</field>
+    <description>SSH authorized_keys persistence activity detected.</description>
+    <mitre>
+      <id>T1098.004</id>
+    </mitre>
+    <group>persistence,ssh_authorized_keys,file_integrity,</group>
+  </rule>
+
+</group>

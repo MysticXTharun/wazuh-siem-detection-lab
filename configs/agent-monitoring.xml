@@ -1,0 +1,14 @@
+<ossec_config>
+
+  <syscheck>
+    <directories check_all="yes" realtime="yes" report_changes="yes">/home/tharun/wazuh-fim-lab</directories>
+    <directories check_all="yes" realtime="yes" report_changes="yes">/etc/cron.d</directories>
+    <directories check_all="yes" realtime="yes" report_changes="no">/home/tharun/.ssh</directories>
+  </syscheck>
+
+  <localfile>
+    <log_format>audit</log_format>
+    <location>/var/log/audit/audit.log</location>
+  </localfile>
+
+</ossec_config>

@@ -1,0 +1,25 @@
+# Credentials and secrets
+.env
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+authorized_keys*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+*~
+
+# Packages and archives
+*.deb
+*.rpm
+*.tar
+*.tar.gz
+*.zip
+
+# Wazuh certificates and runtime data
+wazuh_indexer_ssl_certs/
+wazuh-data/
